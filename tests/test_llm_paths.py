@@ -69,3 +69,17 @@ def test_whatif_explanation_and_fleet_memo_templates_use_only_given_numbers():
     memo = llm.explain_fallback(fleet)
     assert "$308.52 per week" in memo and "$16,043.04 a year" in memo and "Truck 4, Tue" in memo
     json.dumps(fleet)  # what the app sends to Claude must be serializable
+
+
+def test_spending_cap_blocks_calls_once_budget_is_used(monkeypatch):
+    import pytest
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setenv("TOLLSHIFT_BUDGET_USD", "1.00")
+    monkeypatch.setattr(llm, "_spent_usd", 0.0)
+    assert llm.available()
+    llm._record(100_000, 50_000)                 # $0.20 + $0.50 at $2 / $10 per million tokens
+    assert round(llm.spent(), 2) == 0.70 and llm.available()
+    llm._record(0, 30_000)                       # +$0.30 -> $1.00, cap reached
+    assert not llm.available()
+    with pytest.raises(llm.BudgetExceeded):
+        llm._call("system", "user")              # refused before any request is made

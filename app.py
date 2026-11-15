@@ -95,10 +95,20 @@ with st.sidebar:
         van_cost = st.number_input("Extra cost per van-day ($)", 0.0, 500.0, 0.0, 5.0)
         vans_ok = confirm
     st.divider()
-    st.caption(("🟢 Claude API connected" if llm.has_key() else
-                "⚪ No Claude API key: CSV upload, optimizer and template memo still work. "
-                "Add ANTHROPIC_API_KEY to secrets for plain-English input and what-ifs.")
-               + f"  \nModel: `{llm.DEFAULT_MODEL}`")
+    claude_status = st.empty()   # filled in at the end of the run so it reflects calls made during it
+
+
+def show_claude_status() -> None:
+    if not llm.has_key():
+        claude_status.caption("⚪ No Claude API key: CSV upload, optimizer and template memo still work. "
+                              "Add ANTHROPIC_API_KEY to secrets for plain-English input and what-ifs.")
+    elif llm.available():
+        claude_status.caption(f"🟢 Claude API connected · ${llm.spent():.2f} of ${llm.budget():.2f} budget used  \n"
+                              f"Model: `{llm.DEFAULT_MODEL}`")
+    else:
+        claude_status.caption(f"🟠 Claude budget used up (${llm.budget():.2f}). Everything still works with "
+                              "the manual what-if form and template memos.")
+
 
 settings = Settings(
     premium_per_hour=premium, early_cutoff=early_cut, late_cutoff=late_cut, hourly_wage=wage,
@@ -133,15 +143,16 @@ with tabs[0]:
                 st.error(f"Couldn't read that CSV: {e}")
     else:
         text = st.text_area("Describe the schedule", EXAMPLE_TEXT, height=120)
-        if st.button("Read it with Claude", disabled=not llm.has_key()):
+        if st.button("Read it with Claude", disabled=not llm.available()):
             with st.spinner("Claude is reading the schedule..."):
                 try:
                     df, qs = llm.parse_schedule(text)
                     set_schedule(normalize(df), "Typed schedule", qs)
                 except Exception as e:
                     st.error(f"Couldn't parse that: {e}")
-        if not llm.has_key():
-            st.info("Plain-English input needs a Claude API key (see sidebar).")
+        if not llm.available():
+            st.info("Plain-English input needs a Claude API key with budget left (see sidebar). "
+                    "Use the sample fleet or upload a CSV instead.")
 
     header = st.empty()   # filled in after the editor so the counts include the user's edits
     for q in ss.questions:
@@ -167,6 +178,7 @@ if problems:
     for t in tabs[1:6]:
         with t:
             st.info("Fix the schedule on tab 1 first.")
+    show_claude_status()
     st.stop()
 
 trips = to_trips(ss.df)
@@ -234,14 +246,14 @@ with tabs[3]:
              "the optimizer, so every number stays exact.")
     q = st.text_input("Ask a what-if", "What if the Midtown customers can't receive before 10 AM?")
     changes = None
-    if st.button("Re-plan", disabled=not llm.has_key()):
+    if st.button("Re-plan", disabled=not llm.available()):
         with st.spinner("Translating your question..."):
             try:
                 ss.whatif_note = None
                 ss.whatif = llm.translate_whatif(q, ss.df["neighborhood"].tolist(), ss.df["customer"].tolist())
             except Exception as e:
                 st.error(f"Claude couldn't translate that: {e}")
-    with st.expander("No API key? Set the constraint by hand", expanded=not llm.has_key()):
+    with st.expander("Or set the constraint by hand (no Claude needed)", expanded=not llm.available()):
         f1, f2, f3 = st.columns(3)
         hood = f1.selectbox("Neighborhood", sorted(ss.df["neighborhood"].unique()))
         fld = f2.selectbox("Rule", ["earliest", "latest"], format_func={"earliest": "can't receive before",
@@ -281,7 +293,7 @@ with tabs[3]:
                       "fleet_weekly_net_saving_after": round(float(sum2["Net saving"].sum()), 2)}
                 if st.button("Explain this result"):
                     ss.whatif_note = llm.explain_whatif_fallback(wi)
-                    if llm.has_key():
+                    if llm.available():
                         with st.spinner("Claude is explaining..."):
                             try:
                                 ss.whatif_note = llm.explain_whatif(wi)
@@ -308,7 +320,7 @@ with tabs[4]:
         st.json(data)
     if st.button("Write memo and customer message"):
         ss.memo = llm.explain_fallback(data)       # template; replaced by Claude's version when the call works
-        if llm.has_key():
+        if llm.available():
             with st.spinner("Claude is writing..."):
                 try:
                     ss.memo = llm.explain(data)
@@ -362,3 +374,5 @@ with tabs[6]:
     st.caption("E-ZPass rates. Peak: weekdays 5 AM-9 PM, weekends 9 AM-9 PM; overnight is 75% off. Trucks pay every "
                "entry; unmodified small vans pay once a day. Crossing credits apply at peak only: full credit at "
                "Lincoln/Holland, half at Queens-Midtown/Hugh L. Carey. Source: MTA toll schedule.")
+
+show_claude_status()

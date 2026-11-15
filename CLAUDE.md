@@ -21,7 +21,7 @@ Final report items: (1) purpose/users/fit, (2) access to software, (3) detailed 
 workflows, data), (4) one specific use case, (5) broader capabilities, integration, stakeholders, future releases.
 
 ## Status (as of Nov 15, 2026)
-- On GitHub (private repo `tollshift`). `python -m pytest -q` → 12 tests pass. Python 3.12, versions pinned in
+- On GitHub (private repo `tollshift`). `python -m pytest -q` → 13 tests pass. Python 3.12, versions pinned in
   requirements.txt (Python 3.9 can't install a Streamlit new enough for `altair_chart(width=...)`).
 - Verified live: MTA Open Data fetch (field names confirmed; `data/truck_entries_by_hour.csv` committed) and every
   app tab in a browser without an API key (sample fleet, costs, plan, manual what-if, template memo, traffic, rates).
@@ -32,6 +32,9 @@ workflows, data), (4) one specific use case, (5) broader capabilities, integrati
 - Fixed Nov 15: table-editor edits stuck after "Load sample fleet" (bad rows piled up until a browser refresh);
   blank cells showed as "nan"; a malformed what-if reply from Claude (e.g. "10am") could crash the page; traffic
   data is now cached instead of re-queried on every click; chart labels overlapped.
+- Spending cap: Claude calls stop once the app has spent $1.00 since it last started (all visitors combined;
+  set `TOLLSHIFT_BUDGET_USD` in Secrets to change it; restarting the app resets the tally). A full demo run
+  costs about 6 cents. When the cap is hit the app falls back to the manual what-if form and template memos.
 - Default model is `claude-sonnet-5-5` (override with env `TOLLSHIFT_MODEL`).
 
 ## Layout

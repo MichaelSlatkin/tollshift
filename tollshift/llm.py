@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
 
 import pandas as pd
 
@@ -91,30 +92,74 @@ say "$3.80 a day less" instead. Use 12-hour times with AM/PM.
 """
 
 
+# ---------------------------------------------------------------- spending cap
+# Claude calls stop once the app has spent BUDGET_USD since it last started, so a shared link can't
+# drain the API credit. The tally is shared by every visitor and resets when the app restarts.
+# Prices are USD per million tokens for the default model; update them if TOLLSHIFT_MODEL changes.
+PRICE_IN_PER_M = float(os.environ.get("TOLLSHIFT_PRICE_IN", "2.00"))
+PRICE_OUT_PER_M = float(os.environ.get("TOLLSHIFT_PRICE_OUT", "10.00"))
+DEFAULT_BUDGET_USD = 1.00
+_spent_usd = 0.0
+_spend_lock = threading.Lock()
+
+
+class BudgetExceeded(RuntimeError):
+    pass
+
+
+def _secret(name: str) -> str | None:
+    v = os.environ.get(name)
+    if v:
+        return v
+    try:
+        import streamlit as st
+        return st.secrets.get(name)
+    except Exception:
+        return None
+
+
+def budget() -> float:
+    try:
+        return float(_secret("TOLLSHIFT_BUDGET_USD") or DEFAULT_BUDGET_USD)
+    except ValueError:
+        return DEFAULT_BUDGET_USD
+
+
+def spent() -> float:
+    return _spent_usd
+
+
+def _record(input_tokens: int, output_tokens: int) -> None:
+    global _spent_usd
+    with _spend_lock:
+        _spent_usd += input_tokens * PRICE_IN_PER_M / 1e6 + output_tokens * PRICE_OUT_PER_M / 1e6
+
+
 def has_key() -> bool:
     return bool(_key())
 
 
+def available() -> bool:
+    """True when Claude can be called: a key is set and the spending cap has not been reached."""
+    return has_key() and spent() < budget()
+
+
 def _key() -> str | None:
-    k = os.environ.get("ANTHROPIC_API_KEY")
-    if k:
-        return k
-    try:
-        import streamlit as st
-        return st.secrets.get("ANTHROPIC_API_KEY")
-    except Exception:
-        return None
+    return _secret("ANTHROPIC_API_KEY")
 
 
 def _call(system: str, user: str, max_tokens: int = 4000) -> str:
     # max_tokens is a ceiling, not a target: it must cover the model's reasoning as well as the visible
     # answer, so the caps are generous. Billing is for tokens actually used.
+    if spent() >= budget():
+        raise BudgetExceeded(f"the app's Claude spending cap (${budget():.2f}) has been reached")
     import anthropic
     client = anthropic.Anthropic(api_key=_key())
     msg = client.messages.create(
         model=DEFAULT_MODEL, max_tokens=max_tokens, system=system,
         messages=[{"role": "user", "content": user}],
     )
+    _record(msg.usage.input_tokens, msg.usage.output_tokens)
     return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
 
 
