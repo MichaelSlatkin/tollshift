@@ -40,7 +40,9 @@ Rules:
   A van is small_van ONLY if the dispatcher says it is unmodified (no raised roof or modified body); otherwise set null and ask.
 - If a customer's receiving window is stated for a neighborhood, apply it to every stop in that neighborhood.
 - If stops are unnamed, call them "<Neighborhood> stop 1", "<Neighborhood> stop 2", ...
-- If any field is not stated, set it to null and add a short question to "clarifications". Never guess times or vehicle types.
+- If vehicle_class, day, entry_time or crossing is not stated, set it to null and add a short question to
+  "clarifications". Never guess times or vehicle types.
+- windows, service_min and light_load are optional: if not stated use null (false for light_load) and do NOT ask about them.
 """
 
 EXPLAINER_PROMPT = """You write for a fleet owner who is not technical. You receive JSON produced by a toll optimizer.
@@ -73,6 +75,17 @@ Known customers: {{customers}}
 
 If the question cannot be expressed with these fields, return an empty "changes" list and put a clarifying question
 in "clarification".
+"""
+
+
+WHATIF_EXPLAINER_PROMPT = """You explain to a fleet dispatcher, who is not technical, what a what-if change does to the plan.
+You receive JSON from a toll optimizer: the dispatcher's question, the rule changes applied, the best plan
+before the change ("before") and the best plan after it ("after"), with fleet-wide weekly totals.
+
+Use ONLY numbers that appear in the JSON. Never compute, round differently, or estimate new figures.
+In under 120 words of plain Markdown: say what the best plan is now and its net saving per day, how that
+compares with before (use "net_saving_change_per_day"), which stops change time, and the fleet-wide weekly
+effect. If the saving dropped, end with one sentence on what the dispatcher could ask the customer for.
 """
 
 
@@ -144,6 +157,18 @@ def explain(plan_json: dict) -> str:
 
 def explain_fallback(plan_json: dict) -> str:
     """Template memo used when no API key is set. Same rule: only numbers from the JSON."""
+    if "recommended" not in plan_json:      # whole-fleet summary
+        d = plan_json
+        lines = [f"### Memo: whole fleet, one week ({d['rates']})",
+                 f"**Net saving: ${d['weekly_net_saving']:,.2f} per week (${d['annual_net_saving']:,.2f} a year)** "
+                 f"(toll ${d['weekly_toll_now']:,.2f} → ${d['weekly_toll_with_plan']:,.2f}, "
+                 f"extra labor ${d['weekly_extra_labor']:,.2f}).", ""]
+        for c in d["changes"] or []:
+            lines.append(f"- {c['Vehicle']}, {c['Day']}: {c['Changes']} (net ${c['Net saving']:,.2f})")
+        if not d["changes"]:
+            lines.append("- Keep the current plan: no change has a positive net saving.")
+        lines += ["", "Changes that move a delivery time need the customer to agree first."]
+        return "\n".join(lines)
     rec, cur = plan_json["recommended"], plan_json["current"]
     lines = [f"### Memo: {plan_json['vehicle_id']}, {plan_json['day']}",
              f"**Net saving: ${rec['net_saving_per_day']:.2f} per day** "
@@ -167,3 +192,23 @@ def translate_whatif(question: str, neighborhoods: list[str], customers: list[st
     system = WHATIF_PROMPT.replace("{neighborhoods}", ", ".join(sorted(set(neighborhoods)))) \
                           .replace("{customers}", ", ".join(sorted(set(customers))))
     return _json(_call(system, question, max_tokens=600))
+
+
+def explain_whatif(data: dict) -> str:
+    return _call(WHATIF_EXPLAINER_PROMPT, json.dumps(data, indent=1), max_tokens=600)
+
+
+def explain_whatif_fallback(data: dict) -> str:
+    """Template used when no API key is set (or the call fails). Only numbers from the JSON."""
+    b, a = data["before"], data["after"]
+    delta = data["net_saving_change_per_day"]
+    word = "unchanged" if delta == 0 else (f"${abs(delta):.2f} a day {'lower' if delta < 0 else 'higher'}")
+    lines = [f"**{data['vehicle_id']}, {data['day']}:** before the change the best plan was "
+             f"*{b['option']}* (net ${b['net_saving_per_day']:.2f} a day). With the new rule it is "
+             f"*{a['option']}* (toll ${a['toll_per_day']:.2f}, extra labor ${a['extra_labor_per_day']:.2f}, "
+             f"net ${a['net_saving_per_day']:.2f} a day), which is {word}."]
+    for c in a["changes"]:
+        lines.append(f"- {c}")
+    lines.append(f"\nFleet-wide, the weekly net saving goes from ${data['fleet_weekly_net_saving_before']:,.2f} "
+                 f"to ${data['fleet_weekly_net_saving_after']:,.2f}.")
+    return "\n".join(lines)

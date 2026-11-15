@@ -41,3 +41,31 @@ def test_missing_fields_become_questions(monkeypatch):
     df, qs = llm.parse_schedule("x")
     assert any("vehicle class" in q for q in qs) and any("raised roof" in q for q in qs)
     assert validate(normalize(df))  # Python refuses to price it until answered
+
+
+def test_whatif_explanation_and_fleet_memo_templates_use_only_given_numbers():
+    """The no-key templates (also the fallback if a Claude call fails mid-demo)."""
+    from tollshift.optimizer import optimize_fleet, fleet_summary, plan_to_json
+    df = load_csv("data/sample_fleet.csv")
+    res = optimize_fleet(to_trips(df), Settings())
+    df2, s2, log = apply_changes(df, Settings(), [
+        {"target": "neighborhood", "name": "Midtown", "field": "earliest", "new_value": "10:00"}])
+    res2 = optimize_fleet(to_trips(df2), s2)
+    k = ("Truck 4", "Tue")
+    wi = {"question": "q", "rule_changes_applied": log, "vehicle_id": k[0], "day": k[1],
+          "before": plan_to_json(res.options[k], res.best[k], res.current[k])["recommended"],
+          "after": plan_to_json(res2.options[k], res2.best[k], res2.current[k])["recommended"],
+          "net_saving_change_per_day": round(res2.best[k].net_saving - res.best[k].net_saving, 2),
+          "fleet_weekly_net_saving_before": 308.52, "fleet_weekly_net_saving_after": 217.72}
+    note = llm.explain_whatif_fallback(wi)
+    assert "Shift + Merge" in note and "*Merge*" in note
+    assert "$14.60" in note and "$10.80" in note and "$3.80 a day lower" in note
+
+    s = fleet_summary(res)
+    fleet = {"scope": "whole fleet, one week", "rates": "Today (2025-27)", "weekly_toll_now": 774.0,
+             "weekly_toll_with_plan": 259.2, "weekly_extra_labor": 206.28, "weekly_net_saving": 308.52,
+             "annual_net_saving": 16043.04,
+             "changes": s[s["Net saving"] > 0][["Vehicle", "Day", "Changes", "Net saving"]].to_dict("records")}
+    memo = llm.explain_fallback(fleet)
+    assert "$308.52 per week" in memo and "$16,043.04 a year" in memo and "Truck 4, Tue" in memo
+    json.dumps(fleet)  # what the app sends to Claude must be serializable

@@ -21,7 +21,7 @@ Final report items: (1) purpose/users/fit, (2) access to software, (3) detailed 
 workflows, data), (4) one specific use case, (5) broader capabilities, integration, stakeholders, future releases.
 
 ## Status (as of Nov 15, 2026)
-- On GitHub (private repo `tollshift`). `python -m pytest -q` → 11 tests pass. Python 3.12, versions pinned in
+- On GitHub (private repo `tollshift`). `python -m pytest -q` → 12 tests pass. Python 3.12, versions pinned in
   requirements.txt (Python 3.9 can't install a Streamlit new enough for `altair_chart(width=...)`).
 - Verified live: MTA Open Data fetch (field names confirmed; `data/truck_entries_by_hour.csv` committed) and every
   app tab in a browser without an API key (sample fleet, costs, plan, manual what-if, template memo, traffic, rates).

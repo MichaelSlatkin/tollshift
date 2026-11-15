@@ -43,7 +43,7 @@ def set_schedule(df: pd.DataFrame, source: str, questions: list[str] | None = No
     ss.source, ss.questions = source, questions or []
     ss.ver += 1
     ss.whatif = None
-    ss.memo = None
+    ss.memo = ss.whatif_note = None
 
 
 def secret(name: str):
@@ -237,6 +237,7 @@ with tabs[3]:
     if st.button("Re-plan", disabled=not llm.has_key()):
         with st.spinner("Translating your question..."):
             try:
+                ss.whatif_note = None
                 ss.whatif = llm.translate_whatif(q, ss.df["neighborhood"].tolist(), ss.df["customer"].tolist())
             except Exception as e:
                 st.error(f"Claude couldn't translate that: {e}")
@@ -247,6 +248,7 @@ with tabs[3]:
                                                                          "latest": "can't receive after"}.get)
         val = f3.text_input("Time (HH:MM)", "10:00")
         if st.button("Apply rule"):
+            ss.whatif_note = None
             ss.whatif = {"changes": [{"target": "neighborhood", "name": hood, "field": fld, "new_value": val}],
                          "clarification": None}
     if ss.whatif:
@@ -271,8 +273,24 @@ with tabs[3]:
             if pick in res2.options:
                 st.markdown(f"**{pick[0]}, {pick[1]} under the new rule**")
                 st.dataframe(plan_table(res2.options[pick]), width="stretch", hide_index=True)
-            ss.whatif_plan = plan_to_json(res2.options[pick], res2.best[pick], res2.current[pick]) \
-                if pick in res2.options else None
+                wi = {"question": q, "rule_changes_applied": log, "vehicle_id": pick[0], "day": pick[1],
+                      "before": plan_to_json(result.options[pick], result.best[pick], result.current[pick])["recommended"],
+                      "after": plan_to_json(res2.options[pick], res2.best[pick], res2.current[pick])["recommended"],
+                      "net_saving_change_per_day": round(res2.best[pick].net_saving - result.best[pick].net_saving, 2),
+                      "fleet_weekly_net_saving_before": round(float(net_wk), 2),
+                      "fleet_weekly_net_saving_after": round(float(sum2["Net saving"].sum()), 2)}
+                if st.button("Explain this result"):
+                    ss.whatif_note = llm.explain_whatif_fallback(wi)
+                    if llm.has_key():
+                        with st.spinner("Claude is explaining..."):
+                            try:
+                                ss.whatif_note = llm.explain_whatif(wi)
+                            except Exception as e:
+                                st.error(f"Claude call failed, using the template instead: {e}")
+                if ss.get("whatif_note"):
+                    st.info(ss.whatif_note)
+        else:
+            st.error("That change leaves the schedule unusable, so nothing was re-planned.")
 
 # ---------------------------------------------------------------- 5. memo
 with tabs[4]:
@@ -289,16 +307,13 @@ with tabs[4]:
     with st.expander("Data Claude receives (the only numbers it may use)"):
         st.json(data)
     if st.button("Write memo and customer message"):
+        ss.memo = llm.explain_fallback(data)       # template; replaced by Claude's version when the call works
         if llm.has_key():
             with st.spinner("Claude is writing..."):
                 try:
                     ss.memo = llm.explain(data)
                 except Exception as e:
                     st.error(f"Claude call failed, using the template instead: {e}")
-                    ss.memo = llm.explain_fallback(data) if "recommended" in data else json.dumps(data, indent=1)
-        else:
-            ss.memo = llm.explain_fallback(data) if "recommended" in data else \
-                "Add an API key for a fleet-level memo. Totals: " + json.dumps(data, indent=1)
     if ss.get("memo"):
         st.markdown(ss.memo)
         st.download_button("⬇ Download memo", ss.memo, "tollshift_memo.md")
