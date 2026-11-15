@@ -1,0 +1,6 @@
+# Pinned to the versions tested on Python 3.12 (Nov 15, 2026) so the Dec 9 demo doesn't change under us.
+streamlit==1.67.0
+pandas==3.1.1
+altair==6.3.0
+anthropic==2.8.0
+requests==2.34.2

@@ -1,0 +1,126 @@
+trip_id,vehicle_id,vehicle_class,day,entry_time,crossing,stop_seq,customer,neighborhood,windows,service_min,light_load
+T1-MON-1,Truck 1,small_truck,Mon,07:30,Queensboro Bridge,1,Jane St Tavern,West Village,06:00-11:00,25,false
+T1-MON-1,Truck 1,small_truck,Mon,07:30,Queensboro Bridge,2,Bleecker Pasta,West Village,06:00-11:00,25,false
+T1-MON-2,Truck 1,small_truck,Mon,12:30,Queens-Midtown Tunnel,1,10th Ave Pizza,Chelsea,12:00-15:00,25,false
+T1-MON-2,Truck 1,small_truck,Mon,12:30,Queens-Midtown Tunnel,2,High Line Hotel Kitchen,Chelsea,12:00-15:00,25,false
+T2-MON-1,Truck 2,small_truck,Mon,06:30,Williamsburg Bridge,1,Spring St Trattoria,SoHo,05:00-10:00,25,false
+T2-MON-1,Truck 2,small_truck,Mon,06:30,Williamsburg Bridge,2,Greene St Grill,SoHo,05:00-10:00,25,false
+T2-MON-1,Truck 2,small_truck,Mon,06:30,Williamsburg Bridge,3,Prince Bakery,SoHo,05:00-10:00,25,false
+T2-MON-2,Truck 2,small_truck,Mon,14:00,Queens-Midtown Tunnel,1,Bryant Park Deli,Midtown,07:00-11:00;13:00-15:00,25,true
+T2-MON-2,Truck 2,small_truck,Mon,14:00,Queens-Midtown Tunnel,2,Grand Central Oyster Co,Midtown,07:00-11:00;13:00-15:00,25,true
+T3-MON-1,Truck 3,small_truck,Mon,08:00,Williamsburg Bridge,1,Spring St Trattoria,SoHo,05:00-10:00,25,false
+T3-MON-1,Truck 3,small_truck,Mon,08:00,Williamsburg Bridge,2,Greene St Grill,SoHo,05:00-10:00,25,false
+T3-MON-2,Truck 3,small_truck,Mon,14:00,Queens-Midtown Tunnel,1,Grand Central Oyster Co,Midtown,07:00-11:00;13:00-15:00,25,false
+T4-MON-1,Truck 4,small_truck,Mon,08:00,Manhattan Bridge,1,Stone St Tavern,FiDi,05:00-09:00,25,false
+T4-MON-1,Truck 4,small_truck,Mon,08:00,Manhattan Bridge,2,Pearl St Salad Bar,FiDi,05:00-09:00,25,false
+T4-MON-2,Truck 4,small_truck,Mon,13:15,Queens-Midtown Tunnel,1,Bryant Park Deli,Midtown,07:00-11:00;13:00-15:00,25,false
+T4-MON-2,Truck 4,small_truck,Mon,13:15,Queens-Midtown Tunnel,2,Grand Central Oyster Co,Midtown,07:00-11:00;13:00-15:00,25,false
+T5-MON-1,Truck 5,small_truck,Mon,08:00,Manhattan Bridge,1,Pearl St Salad Bar,FiDi,05:00-09:00,25,false
+T5-MON-1,Truck 5,small_truck,Mon,08:00,Manhattan Bridge,2,Wall St Sandwich,FiDi,05:00-09:00,25,false
+T5-MON-1,Truck 5,small_truck,Mon,08:00,Manhattan Bridge,3,Stone St Tavern,FiDi,05:00-09:00,25,false
+T5-MON-2,Truck 5,small_truck,Mon,13:00,Queens-Midtown Tunnel,1,5th Ave Bistro,Midtown,07:00-11:00;13:00-15:00,25,true
+T5-MON-2,Truck 5,small_truck,Mon,13:00,Queens-Midtown Tunnel,2,Madison Ave Cafe,Midtown,07:00-11:00;13:00-15:00,25,true
+T6-MON-1,Truck 6,small_truck,Mon,06:30,Williamsburg Bridge,1,Prince Bakery,SoHo,05:00-10:00,25,false
+T6-MON-1,Truck 6,small_truck,Mon,06:30,Williamsburg Bridge,2,Greene St Grill,SoHo,05:00-10:00,25,false
+T6-MON-1,Truck 6,small_truck,Mon,06:30,Williamsburg Bridge,3,Spring St Trattoria,SoHo,05:00-10:00,25,false
+T6-MON-2,Truck 6,small_truck,Mon,13:15,Queens-Midtown Tunnel,1,High Line Hotel Kitchen,Chelsea,12:00-15:00,25,false
+T1-TUE-1,Truck 1,small_truck,Tue,07:00,Williamsburg Bridge,1,Spring St Trattoria,SoHo,05:00-10:00,25,false
+T1-TUE-1,Truck 1,small_truck,Tue,07:00,Williamsburg Bridge,2,Greene St Grill,SoHo,05:00-10:00,25,false
+T1-TUE-1,Truck 1,small_truck,Tue,07:00,Williamsburg Bridge,3,Prince Bakery,SoHo,05:00-10:00,25,false
+T1-TUE-2,Truck 1,small_truck,Tue,14:00,Queens-Midtown Tunnel,1,Kips Bay Grill,Murray Hill,13:00-16:00,25,false
+T1-TUE-2,Truck 1,small_truck,Tue,14:00,Queens-Midtown Tunnel,2,3rd Ave Bagels,Murray Hill,13:00-16:00,25,false
+T2-TUE-1,Truck 2,small_truck,Tue,06:30,Manhattan Bridge,1,Wall St Sandwich,FiDi,05:00-09:00,25,false
+T2-TUE-1,Truck 2,small_truck,Tue,06:30,Manhattan Bridge,2,Stone St Tavern,FiDi,05:00-09:00,25,false
+T2-TUE-1,Truck 2,small_truck,Tue,06:30,Manhattan Bridge,3,Pearl St Salad Bar,FiDi,05:00-09:00,25,false
+T2-TUE-2,Truck 2,small_truck,Tue,12:30,Williamsburg Bridge,1,Essex Market Stall,Lower East Side,06:00-11:00;14:00-16:00,25,true
+T2-TUE-2,Truck 2,small_truck,Tue,12:30,Williamsburg Bridge,2,Ludlow Dumpling,Lower East Side,06:00-11:00;14:00-16:00,25,true
+T3-TUE-1,Truck 3,small_truck,Tue,06:30,Williamsburg Bridge,1,Avenue A Ramen,East Village,05:00-12:00,25,false
+T3-TUE-1,Truck 3,small_truck,Tue,06:30,Williamsburg Bridge,2,Tompkins Deli,East Village,05:00-12:00,25,false
+T3-TUE-1,Truck 3,small_truck,Tue,06:30,Williamsburg Bridge,3,St Marks Taqueria,East Village,05:00-12:00,25,false
+T3-TUE-2,Truck 3,small_truck,Tue,14:00,Queens-Midtown Tunnel,1,Lexington Curry House,Murray Hill,13:00-16:00,25,false
+T4-TUE-1,Truck 4,small_truck,Tue,07:00,Queensboro Bridge,1,Tribeca Bistro,Tribeca,05:00-11:00,25,false
+T4-TUE-1,Truck 4,small_truck,Tue,07:00,Queensboro Bridge,2,Duane St Kitchen,Tribeca,05:00-11:00,25,false
+T4-TUE-1,Truck 4,small_truck,Tue,07:00,Queensboro Bridge,3,Hudson Oyster Bar,Tribeca,05:00-11:00,25,false
+T4-TUE-2,Truck 4,small_truck,Tue,13:00,Queens-Midtown Tunnel,1,Bryant Park Deli,Midtown,07:00-11:00;13:00-15:00,25,false
+T4-TUE-2,Truck 4,small_truck,Tue,13:00,Queens-Midtown Tunnel,2,Madison Ave Cafe,Midtown,07:00-11:00;13:00-15:00,25,false
+T5-TUE-1,Truck 5,small_truck,Tue,07:30,Williamsburg Bridge,1,Spring St Trattoria,SoHo,05:00-10:00,25,false
+T5-TUE-1,Truck 5,small_truck,Tue,07:30,Williamsburg Bridge,2,Greene St Grill,SoHo,05:00-10:00,25,false
+T5-TUE-1,Truck 5,small_truck,Tue,07:30,Williamsburg Bridge,3,Prince Bakery,SoHo,05:00-10:00,25,false
+T5-TUE-2,Truck 5,small_truck,Tue,14:00,Queens-Midtown Tunnel,1,10th Ave Pizza,Chelsea,12:00-15:00,25,false
+T5-TUE-2,Truck 5,small_truck,Tue,14:00,Queens-Midtown Tunnel,2,Chelsea Market Grocer,Chelsea,12:00-15:00,25,false
+T6-TUE-1,Truck 6,small_truck,Tue,07:30,Williamsburg Bridge,1,Avenue A Ramen,East Village,05:00-12:00,25,false
+T6-TUE-1,Truck 6,small_truck,Tue,07:30,Williamsburg Bridge,2,Tompkins Deli,East Village,05:00-12:00,25,false
+T6-TUE-1,Truck 6,small_truck,Tue,07:30,Williamsburg Bridge,3,St Marks Taqueria,East Village,05:00-12:00,25,false
+T6-TUE-2,Truck 6,small_truck,Tue,13:15,Queens-Midtown Tunnel,1,Lexington Curry House,Murray Hill,13:00-16:00,25,true
+T1-WED-1,Truck 1,small_truck,Wed,07:30,Williamsburg Bridge,1,Prince Bakery,SoHo,05:00-10:00,25,false
+T1-WED-1,Truck 1,small_truck,Wed,07:30,Williamsburg Bridge,2,Spring St Trattoria,SoHo,05:00-10:00,25,false
+T1-WED-1,Truck 1,small_truck,Wed,07:30,Williamsburg Bridge,3,Greene St Grill,SoHo,05:00-10:00,25,false
+T1-WED-2,Truck 1,small_truck,Wed,13:00,Queens-Midtown Tunnel,1,Grand Central Oyster Co,Midtown,07:00-11:00;13:00-15:00,25,false
+T1-WED-2,Truck 1,small_truck,Wed,13:00,Queens-Midtown Tunnel,2,5th Ave Bistro,Midtown,07:00-11:00;13:00-15:00,25,false
+T2-WED-1,Truck 2,small_truck,Wed,07:30,Williamsburg Bridge,1,Prince Bakery,SoHo,05:00-10:00,25,false
+T2-WED-1,Truck 2,small_truck,Wed,07:30,Williamsburg Bridge,2,Greene St Grill,SoHo,05:00-10:00,25,false
+T2-WED-1,Truck 2,small_truck,Wed,07:30,Williamsburg Bridge,3,Spring St Trattoria,SoHo,05:00-10:00,25,false
+T2-WED-2,Truck 2,small_truck,Wed,14:00,Queens-Midtown Tunnel,1,5th Ave Bistro,Midtown,07:00-11:00;13:00-15:00,25,true
+T2-WED-2,Truck 2,small_truck,Wed,14:00,Queens-Midtown Tunnel,2,Bryant Park Deli,Midtown,07:00-11:00;13:00-15:00,25,true
+T3-WED-1,Truck 3,small_truck,Wed,07:00,Williamsburg Bridge,1,Greene St Grill,SoHo,05:00-10:00,25,false
+T3-WED-1,Truck 3,small_truck,Wed,07:00,Williamsburg Bridge,2,Spring St Trattoria,SoHo,05:00-10:00,25,false
+T3-WED-1,Truck 3,small_truck,Wed,07:00,Williamsburg Bridge,3,Prince Bakery,SoHo,05:00-10:00,25,false
+T3-WED-2,Truck 3,small_truck,Wed,12:30,Williamsburg Bridge,1,Essex Market Stall,Lower East Side,06:00-11:00;14:00-16:00,25,true
+T4-WED-1,Truck 4,small_truck,Wed,08:00,Queensboro Bridge,1,Duane St Kitchen,Tribeca,05:00-11:00,25,false
+T4-WED-1,Truck 4,small_truck,Wed,08:00,Queensboro Bridge,2,Hudson Oyster Bar,Tribeca,05:00-11:00,25,false
+T4-WED-2,Truck 4,small_truck,Wed,12:30,Queens-Midtown Tunnel,1,Lexington Curry House,Murray Hill,13:00-16:00,25,false
+T4-WED-2,Truck 4,small_truck,Wed,12:30,Queens-Midtown Tunnel,2,3rd Ave Bagels,Murray Hill,13:00-16:00,25,false
+T5-WED-1,Truck 5,small_truck,Wed,07:30,Manhattan Bridge,1,Wall St Sandwich,FiDi,05:00-09:00,25,false
+T5-WED-1,Truck 5,small_truck,Wed,07:30,Manhattan Bridge,2,Pearl St Salad Bar,FiDi,05:00-09:00,25,false
+T5-WED-2,Truck 5,small_truck,Wed,12:30,Queens-Midtown Tunnel,1,3rd Ave Bagels,Murray Hill,13:00-16:00,25,true
+T5-WED-2,Truck 5,small_truck,Wed,12:30,Queens-Midtown Tunnel,2,Kips Bay Grill,Murray Hill,13:00-16:00,25,true
+T6-WED-1,Truck 6,small_truck,Wed,07:15,Queensboro Bridge,1,Tribeca Bistro,Tribeca,05:00-11:00,25,false
+T6-WED-1,Truck 6,small_truck,Wed,07:15,Queensboro Bridge,2,Franklin Diner,Tribeca,05:00-11:00,25,false
+T6-WED-2,Truck 6,small_truck,Wed,14:00,Queens-Midtown Tunnel,1,Lexington Curry House,Murray Hill,13:00-16:00,25,false
+T6-WED-2,Truck 6,small_truck,Wed,14:00,Queens-Midtown Tunnel,2,Kips Bay Grill,Murray Hill,13:00-16:00,25,false
+T1-THU-1,Truck 1,small_truck,Thu,07:15,Queensboro Bridge,1,Perry St Cafe,West Village,06:00-11:00,25,false
+T1-THU-1,Truck 1,small_truck,Thu,07:15,Queensboro Bridge,2,Bleecker Pasta,West Village,06:00-11:00,25,false
+T1-THU-2,Truck 1,small_truck,Thu,13:15,Queens-Midtown Tunnel,1,Madison Ave Cafe,Midtown,07:00-11:00;13:00-15:00,25,false
+T1-THU-2,Truck 1,small_truck,Thu,13:15,Queens-Midtown Tunnel,2,Grand Central Oyster Co,Midtown,07:00-11:00;13:00-15:00,25,false
+T2-THU-1,Truck 2,small_truck,Thu,07:30,Williamsburg Bridge,1,Greene St Grill,SoHo,05:00-10:00,25,false
+T2-THU-1,Truck 2,small_truck,Thu,07:30,Williamsburg Bridge,2,Prince Bakery,SoHo,05:00-10:00,25,false
+T2-THU-2,Truck 2,small_truck,Thu,13:00,Queens-Midtown Tunnel,1,10th Ave Pizza,Chelsea,12:00-15:00,25,false
+T2-THU-2,Truck 2,small_truck,Thu,13:00,Queens-Midtown Tunnel,2,High Line Hotel Kitchen,Chelsea,12:00-15:00,25,false
+T3-THU-1,Truck 3,small_truck,Thu,07:15,Queensboro Bridge,1,Perry St Cafe,West Village,06:00-11:00,25,false
+T3-THU-1,Truck 3,small_truck,Thu,07:15,Queensboro Bridge,2,Jane St Tavern,West Village,06:00-11:00,25,false
+T3-THU-1,Truck 3,small_truck,Thu,07:15,Queensboro Bridge,3,Bleecker Pasta,West Village,06:00-11:00,25,false
+T3-THU-2,Truck 3,small_truck,Thu,13:00,Williamsburg Bridge,1,Orchard Pickles,Lower East Side,06:00-11:00;14:00-16:00,25,true
+T4-THU-1,Truck 4,small_truck,Thu,07:15,Williamsburg Bridge,1,Tompkins Deli,East Village,05:00-12:00,25,false
+T4-THU-1,Truck 4,small_truck,Thu,07:15,Williamsburg Bridge,2,Avenue A Ramen,East Village,05:00-12:00,25,false
+T4-THU-1,Truck 4,small_truck,Thu,07:15,Williamsburg Bridge,3,St Marks Taqueria,East Village,05:00-12:00,25,false
+T4-THU-2,Truck 4,small_truck,Thu,13:00,Queens-Midtown Tunnel,1,10th Ave Pizza,Chelsea,12:00-15:00,25,false
+T4-THU-2,Truck 4,small_truck,Thu,13:00,Queens-Midtown Tunnel,2,High Line Hotel Kitchen,Chelsea,12:00-15:00,25,false
+T5-THU-1,Truck 5,small_truck,Thu,07:00,Queensboro Bridge,1,Franklin Diner,Tribeca,05:00-11:00,25,false
+T5-THU-1,Truck 5,small_truck,Thu,07:00,Queensboro Bridge,2,Hudson Oyster Bar,Tribeca,05:00-11:00,25,false
+T5-THU-2,Truck 5,small_truck,Thu,14:00,Williamsburg Bridge,1,Orchard Pickles,Lower East Side,06:00-11:00;14:00-16:00,25,false
+T5-THU-2,Truck 5,small_truck,Thu,14:00,Williamsburg Bridge,2,Ludlow Dumpling,Lower East Side,06:00-11:00;14:00-16:00,25,false
+T6-THU-1,Truck 6,small_truck,Thu,07:00,Williamsburg Bridge,1,Orchard Pickles,Lower East Side,06:00-11:00;14:00-16:00,25,false
+T6-THU-1,Truck 6,small_truck,Thu,07:00,Williamsburg Bridge,2,Essex Market Stall,Lower East Side,06:00-11:00;14:00-16:00,25,false
+T6-THU-2,Truck 6,small_truck,Thu,13:00,Queens-Midtown Tunnel,1,Madison Ave Cafe,Midtown,07:00-11:00;13:00-15:00,25,false
+T6-THU-2,Truck 6,small_truck,Thu,13:00,Queens-Midtown Tunnel,2,Grand Central Oyster Co,Midtown,07:00-11:00;13:00-15:00,25,false
+T1-FRI-1,Truck 1,small_truck,Fri,07:00,Williamsburg Bridge,1,Avenue A Ramen,East Village,05:00-12:00,25,false
+T1-FRI-1,Truck 1,small_truck,Fri,07:00,Williamsburg Bridge,2,Tompkins Deli,East Village,05:00-12:00,25,false
+T1-FRI-2,Truck 1,small_truck,Fri,13:00,Queens-Midtown Tunnel,1,3rd Ave Bagels,Murray Hill,13:00-16:00,25,false
+T2-FRI-1,Truck 2,small_truck,Fri,06:30,Williamsburg Bridge,1,Prince Bakery,SoHo,05:00-10:00,25,false
+T2-FRI-1,Truck 2,small_truck,Fri,06:30,Williamsburg Bridge,2,Spring St Trattoria,SoHo,05:00-10:00,25,false
+T2-FRI-2,Truck 2,small_truck,Fri,13:15,Queens-Midtown Tunnel,1,Chelsea Market Grocer,Chelsea,12:00-15:00,25,false
+T2-FRI-2,Truck 2,small_truck,Fri,13:15,Queens-Midtown Tunnel,2,10th Ave Pizza,Chelsea,12:00-15:00,25,false
+T3-FRI-1,Truck 3,small_truck,Fri,07:30,Queensboro Bridge,1,Duane St Kitchen,Tribeca,05:00-11:00,25,false
+T3-FRI-1,Truck 3,small_truck,Fri,07:30,Queensboro Bridge,2,Hudson Oyster Bar,Tribeca,05:00-11:00,25,false
+T3-FRI-2,Truck 3,small_truck,Fri,14:00,Queens-Midtown Tunnel,1,3rd Ave Bagels,Murray Hill,13:00-16:00,25,false
+T4-FRI-1,Truck 4,small_truck,Fri,07:00,Manhattan Bridge,1,Wall St Sandwich,FiDi,05:00-09:00,25,false
+T4-FRI-1,Truck 4,small_truck,Fri,07:00,Manhattan Bridge,2,Stone St Tavern,FiDi,05:00-09:00,25,false
+T4-FRI-2,Truck 4,small_truck,Fri,13:00,Queens-Midtown Tunnel,1,Grand Central Oyster Co,Midtown,07:00-11:00;13:00-15:00,25,false
+T5-FRI-1,Truck 5,small_truck,Fri,06:30,Manhattan Bridge,1,Stone St Tavern,FiDi,05:00-09:00,25,false
+T5-FRI-1,Truck 5,small_truck,Fri,06:30,Manhattan Bridge,2,Wall St Sandwich,FiDi,05:00-09:00,25,false
+T5-FRI-2,Truck 5,small_truck,Fri,12:30,Williamsburg Bridge,1,Orchard Pickles,Lower East Side,06:00-11:00;14:00-16:00,25,false
+T6-FRI-1,Truck 6,small_truck,Fri,06:30,Manhattan Bridge,1,Pearl St Salad Bar,FiDi,05:00-09:00,25,false
+T6-FRI-1,Truck 6,small_truck,Fri,06:30,Manhattan Bridge,2,Stone St Tavern,FiDi,05:00-09:00,25,false
+T6-FRI-1,Truck 6,small_truck,Fri,06:30,Manhattan Bridge,3,Wall St Sandwich,FiDi,05:00-09:00,25,false
+T6-FRI-2,Truck 6,small_truck,Fri,14:00,Queens-Midtown Tunnel,1,5th Ave Bistro,Midtown,07:00-11:00;13:00-15:00,25,false
+T6-FRI-2,Truck 6,small_truck,Fri,14:00,Queens-Midtown Tunnel,2,Grand Central Oyster Co,Midtown,07:00-11:00;13:00-15:00,25,false

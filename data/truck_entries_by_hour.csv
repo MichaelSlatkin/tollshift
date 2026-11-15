@@ -1,0 +1,433 @@
+crossing,day_type,hour,avg_truck_entries
+60th St,Weekday,0,99.9
+60th St,Weekday,1,108.8
+60th St,Weekday,2,113.3
+60th St,Weekday,3,144.9
+60th St,Weekday,4,198.6
+60th St,Weekday,5,296.8
+60th St,Weekday,6,391.0
+60th St,Weekday,7,451.0
+60th St,Weekday,8,485.7
+60th St,Weekday,9,533.3
+60th St,Weekday,10,534.2
+60th St,Weekday,11,518.8
+60th St,Weekday,12,497.0
+60th St,Weekday,13,473.6
+60th St,Weekday,14,435.5
+60th St,Weekday,15,377.0
+60th St,Weekday,16,324.1
+60th St,Weekday,17,245.4
+60th St,Weekday,18,202.0
+60th St,Weekday,19,177.1
+60th St,Weekday,20,135.7
+60th St,Weekday,21,114.5
+60th St,Weekday,22,93.2
+60th St,Weekday,23,94.8
+60th St,Weekend,0,70.2
+60th St,Weekend,1,69.4
+60th St,Weekend,2,63.4
+60th St,Weekend,3,70.2
+60th St,Weekend,4,83.9
+60th St,Weekend,5,118.7
+60th St,Weekend,6,149.6
+60th St,Weekend,7,163.7
+60th St,Weekend,8,181.3
+60th St,Weekend,9,165.0
+60th St,Weekend,10,157.1
+60th St,Weekend,11,159.2
+60th St,Weekend,12,156.0
+60th St,Weekend,13,141.8
+60th St,Weekend,14,132.2
+60th St,Weekend,15,119.0
+60th St,Weekend,16,118.6
+60th St,Weekend,17,110.1
+60th St,Weekend,18,100.1
+60th St,Weekend,19,88.1
+60th St,Weekend,20,73.8
+60th St,Weekend,21,71.9
+60th St,Weekend,22,62.6
+60th St,Weekend,23,61.5
+Brooklyn Bridge,Weekday,0,3.6
+Brooklyn Bridge,Weekday,1,2.4
+Brooklyn Bridge,Weekday,2,3.2
+Brooklyn Bridge,Weekday,3,5.0
+Brooklyn Bridge,Weekday,4,5.9
+Brooklyn Bridge,Weekday,5,5.2
+Brooklyn Bridge,Weekday,6,11.0
+Brooklyn Bridge,Weekday,7,14.0
+Brooklyn Bridge,Weekday,8,18.3
+Brooklyn Bridge,Weekday,9,18.2
+Brooklyn Bridge,Weekday,10,16.4
+Brooklyn Bridge,Weekday,11,15.0
+Brooklyn Bridge,Weekday,12,13.6
+Brooklyn Bridge,Weekday,13,14.8
+Brooklyn Bridge,Weekday,14,11.9
+Brooklyn Bridge,Weekday,15,11.3
+Brooklyn Bridge,Weekday,16,9.8
+Brooklyn Bridge,Weekday,17,8.1
+Brooklyn Bridge,Weekday,18,6.5
+Brooklyn Bridge,Weekday,19,5.6
+Brooklyn Bridge,Weekday,20,5.2
+Brooklyn Bridge,Weekday,21,5.0
+Brooklyn Bridge,Weekday,22,4.7
+Brooklyn Bridge,Weekday,23,4.4
+Brooklyn Bridge,Weekend,0,3.4
+Brooklyn Bridge,Weekend,1,2.9
+Brooklyn Bridge,Weekend,2,2.5
+Brooklyn Bridge,Weekend,3,2.6
+Brooklyn Bridge,Weekend,4,2.7
+Brooklyn Bridge,Weekend,5,4.0
+Brooklyn Bridge,Weekend,6,6.8
+Brooklyn Bridge,Weekend,7,9.5
+Brooklyn Bridge,Weekend,8,10.8
+Brooklyn Bridge,Weekend,9,8.9
+Brooklyn Bridge,Weekend,10,7.6
+Brooklyn Bridge,Weekend,11,7.1
+Brooklyn Bridge,Weekend,12,7.1
+Brooklyn Bridge,Weekend,13,6.8
+Brooklyn Bridge,Weekend,14,5.9
+Brooklyn Bridge,Weekend,15,5.8
+Brooklyn Bridge,Weekend,16,5.5
+Brooklyn Bridge,Weekend,17,4.7
+Brooklyn Bridge,Weekend,18,4.1
+Brooklyn Bridge,Weekend,19,4.2
+Brooklyn Bridge,Weekend,20,4.8
+Brooklyn Bridge,Weekend,21,4.4
+Brooklyn Bridge,Weekend,22,4.1
+Brooklyn Bridge,Weekend,23,3.7
+Holland Tunnel,Weekday,0,17.6
+Holland Tunnel,Weekday,1,20.8
+Holland Tunnel,Weekday,2,36.5
+Holland Tunnel,Weekday,3,43.4
+Holland Tunnel,Weekday,4,71.2
+Holland Tunnel,Weekday,5,149.5
+Holland Tunnel,Weekday,6,159.7
+Holland Tunnel,Weekday,7,170.0
+Holland Tunnel,Weekday,8,175.7
+Holland Tunnel,Weekday,9,158.0
+Holland Tunnel,Weekday,10,153.8
+Holland Tunnel,Weekday,11,116.5
+Holland Tunnel,Weekday,12,103.8
+Holland Tunnel,Weekday,13,75.7
+Holland Tunnel,Weekday,14,66.5
+Holland Tunnel,Weekday,15,60.6
+Holland Tunnel,Weekday,16,53.5
+Holland Tunnel,Weekday,17,42.2
+Holland Tunnel,Weekday,18,36.3
+Holland Tunnel,Weekday,19,33.0
+Holland Tunnel,Weekday,20,32.9
+Holland Tunnel,Weekday,21,35.1
+Holland Tunnel,Weekday,22,27.1
+Holland Tunnel,Weekday,23,17.6
+Holland Tunnel,Weekend,0,13.4
+Holland Tunnel,Weekend,1,12.6
+Holland Tunnel,Weekend,2,15.9
+Holland Tunnel,Weekend,3,19.2
+Holland Tunnel,Weekend,4,24.2
+Holland Tunnel,Weekend,5,37.5
+Holland Tunnel,Weekend,6,44.9
+Holland Tunnel,Weekend,7,48.6
+Holland Tunnel,Weekend,8,43.6
+Holland Tunnel,Weekend,9,45.6
+Holland Tunnel,Weekend,10,42.5
+Holland Tunnel,Weekend,11,45.0
+Holland Tunnel,Weekend,12,41.0
+Holland Tunnel,Weekend,13,31.3
+Holland Tunnel,Weekend,14,28.6
+Holland Tunnel,Weekend,15,26.2
+Holland Tunnel,Weekend,16,25.9
+Holland Tunnel,Weekend,17,23.5
+Holland Tunnel,Weekend,18,21.3
+Holland Tunnel,Weekend,19,21.4
+Holland Tunnel,Weekend,20,21.4
+Holland Tunnel,Weekend,21,22.1
+Holland Tunnel,Weekend,22,19.0
+Holland Tunnel,Weekend,23,13.7
+Hugh L. Carey Tunnel,Weekday,0,7.4
+Hugh L. Carey Tunnel,Weekday,1,4.5
+Hugh L. Carey Tunnel,Weekday,2,3.7
+Hugh L. Carey Tunnel,Weekday,3,5.5
+Hugh L. Carey Tunnel,Weekday,4,7.7
+Hugh L. Carey Tunnel,Weekday,5,21.0
+Hugh L. Carey Tunnel,Weekday,6,51.0
+Hugh L. Carey Tunnel,Weekday,7,63.1
+Hugh L. Carey Tunnel,Weekday,8,72.0
+Hugh L. Carey Tunnel,Weekday,9,67.0
+Hugh L. Carey Tunnel,Weekday,10,55.5
+Hugh L. Carey Tunnel,Weekday,11,47.2
+Hugh L. Carey Tunnel,Weekday,12,46.4
+Hugh L. Carey Tunnel,Weekday,13,42.1
+Hugh L. Carey Tunnel,Weekday,14,34.9
+Hugh L. Carey Tunnel,Weekday,15,30.2
+Hugh L. Carey Tunnel,Weekday,16,23.9
+Hugh L. Carey Tunnel,Weekday,17,16.4
+Hugh L. Carey Tunnel,Weekday,18,16.2
+Hugh L. Carey Tunnel,Weekday,19,21.2
+Hugh L. Carey Tunnel,Weekday,20,17.3
+Hugh L. Carey Tunnel,Weekday,21,10.2
+Hugh L. Carey Tunnel,Weekday,22,8.2
+Hugh L. Carey Tunnel,Weekday,23,8.5
+Hugh L. Carey Tunnel,Weekend,0,5.5
+Hugh L. Carey Tunnel,Weekend,1,3.9
+Hugh L. Carey Tunnel,Weekend,2,2.9
+Hugh L. Carey Tunnel,Weekend,3,3.0
+Hugh L. Carey Tunnel,Weekend,4,3.3
+Hugh L. Carey Tunnel,Weekend,5,5.9
+Hugh L. Carey Tunnel,Weekend,6,12.1
+Hugh L. Carey Tunnel,Weekend,7,16.3
+Hugh L. Carey Tunnel,Weekend,8,18.7
+Hugh L. Carey Tunnel,Weekend,9,15.6
+Hugh L. Carey Tunnel,Weekend,10,14.4
+Hugh L. Carey Tunnel,Weekend,11,12.8
+Hugh L. Carey Tunnel,Weekend,12,13.4
+Hugh L. Carey Tunnel,Weekend,13,11.8
+Hugh L. Carey Tunnel,Weekend,14,11.2
+Hugh L. Carey Tunnel,Weekend,15,10.1
+Hugh L. Carey Tunnel,Weekend,16,9.6
+Hugh L. Carey Tunnel,Weekend,17,8.3
+Hugh L. Carey Tunnel,Weekend,18,8.6
+Hugh L. Carey Tunnel,Weekend,19,8.2
+Hugh L. Carey Tunnel,Weekend,20,6.7
+Hugh L. Carey Tunnel,Weekend,21,5.3
+Hugh L. Carey Tunnel,Weekend,22,4.5
+Hugh L. Carey Tunnel,Weekend,23,5.2
+Lincoln Tunnel,Weekday,0,60.2
+Lincoln Tunnel,Weekday,1,76.9
+Lincoln Tunnel,Weekday,2,82.6
+Lincoln Tunnel,Weekday,3,106.9
+Lincoln Tunnel,Weekday,4,188.1
+Lincoln Tunnel,Weekday,5,396.5
+Lincoln Tunnel,Weekday,6,439.7
+Lincoln Tunnel,Weekday,7,369.1
+Lincoln Tunnel,Weekday,8,319.6
+Lincoln Tunnel,Weekday,9,266.9
+Lincoln Tunnel,Weekday,10,235.9
+Lincoln Tunnel,Weekday,11,201.7
+Lincoln Tunnel,Weekday,12,166.6
+Lincoln Tunnel,Weekday,13,118.2
+Lincoln Tunnel,Weekday,14,92.7
+Lincoln Tunnel,Weekday,15,89.1
+Lincoln Tunnel,Weekday,16,72.5
+Lincoln Tunnel,Weekday,17,50.2
+Lincoln Tunnel,Weekday,18,54.6
+Lincoln Tunnel,Weekday,19,62.2
+Lincoln Tunnel,Weekday,20,70.6
+Lincoln Tunnel,Weekday,21,69.9
+Lincoln Tunnel,Weekday,22,76.2
+Lincoln Tunnel,Weekday,23,60.6
+Lincoln Tunnel,Weekend,0,41.6
+Lincoln Tunnel,Weekend,1,39.5
+Lincoln Tunnel,Weekend,2,37.4
+Lincoln Tunnel,Weekend,3,42.0
+Lincoln Tunnel,Weekend,4,51.9
+Lincoln Tunnel,Weekend,5,86.0
+Lincoln Tunnel,Weekend,6,105.7
+Lincoln Tunnel,Weekend,7,105.3
+Lincoln Tunnel,Weekend,8,93.4
+Lincoln Tunnel,Weekend,9,74.4
+Lincoln Tunnel,Weekend,10,75.0
+Lincoln Tunnel,Weekend,11,66.7
+Lincoln Tunnel,Weekend,12,60.1
+Lincoln Tunnel,Weekend,13,47.0
+Lincoln Tunnel,Weekend,14,40.8
+Lincoln Tunnel,Weekend,15,40.7
+Lincoln Tunnel,Weekend,16,39.4
+Lincoln Tunnel,Weekend,17,39.6
+Lincoln Tunnel,Weekend,18,36.5
+Lincoln Tunnel,Weekend,19,38.4
+Lincoln Tunnel,Weekend,20,53.4
+Lincoln Tunnel,Weekend,21,51.1
+Lincoln Tunnel,Weekend,22,45.6
+Lincoln Tunnel,Weekend,23,41.5
+Manhattan Bridge,Weekday,0,29.5
+Manhattan Bridge,Weekday,1,26.0
+Manhattan Bridge,Weekday,2,26.8
+Manhattan Bridge,Weekday,3,42.7
+Manhattan Bridge,Weekday,4,63.1
+Manhattan Bridge,Weekday,5,101.3
+Manhattan Bridge,Weekday,6,130.4
+Manhattan Bridge,Weekday,7,165.3
+Manhattan Bridge,Weekday,8,182.6
+Manhattan Bridge,Weekday,9,187.9
+Manhattan Bridge,Weekday,10,168.0
+Manhattan Bridge,Weekday,11,155.3
+Manhattan Bridge,Weekday,12,141.1
+Manhattan Bridge,Weekday,13,122.6
+Manhattan Bridge,Weekday,14,105.0
+Manhattan Bridge,Weekday,15,88.3
+Manhattan Bridge,Weekday,16,70.2
+Manhattan Bridge,Weekday,17,52.7
+Manhattan Bridge,Weekday,18,38.8
+Manhattan Bridge,Weekday,19,31.8
+Manhattan Bridge,Weekday,20,33.1
+Manhattan Bridge,Weekday,21,42.3
+Manhattan Bridge,Weekday,22,26.7
+Manhattan Bridge,Weekday,23,29.5
+Manhattan Bridge,Weekend,0,20.7
+Manhattan Bridge,Weekend,1,18.7
+Manhattan Bridge,Weekend,2,16.1
+Manhattan Bridge,Weekend,3,22.1
+Manhattan Bridge,Weekend,4,26.0
+Manhattan Bridge,Weekend,5,35.0
+Manhattan Bridge,Weekend,6,42.3
+Manhattan Bridge,Weekend,7,62.5
+Manhattan Bridge,Weekend,8,74.9
+Manhattan Bridge,Weekend,9,62.7
+Manhattan Bridge,Weekend,10,54.8
+Manhattan Bridge,Weekend,11,49.3
+Manhattan Bridge,Weekend,12,42.7
+Manhattan Bridge,Weekend,13,37.4
+Manhattan Bridge,Weekend,14,32.6
+Manhattan Bridge,Weekend,15,30.0
+Manhattan Bridge,Weekend,16,25.9
+Manhattan Bridge,Weekend,17,21.5
+Manhattan Bridge,Weekend,18,18.9
+Manhattan Bridge,Weekend,19,18.0
+Manhattan Bridge,Weekend,20,19.0
+Manhattan Bridge,Weekend,21,20.6
+Manhattan Bridge,Weekend,22,16.5
+Manhattan Bridge,Weekend,23,20.6
+Queens-Midtown Tunnel,Weekday,0,18.7
+Queens-Midtown Tunnel,Weekday,1,15.6
+Queens-Midtown Tunnel,Weekday,2,15.8
+Queens-Midtown Tunnel,Weekday,3,25.3
+Queens-Midtown Tunnel,Weekday,4,55.6
+Queens-Midtown Tunnel,Weekday,5,160.0
+Queens-Midtown Tunnel,Weekday,6,220.7
+Queens-Midtown Tunnel,Weekday,7,228.3
+Queens-Midtown Tunnel,Weekday,8,226.1
+Queens-Midtown Tunnel,Weekday,9,207.3
+Queens-Midtown Tunnel,Weekday,10,154.5
+Queens-Midtown Tunnel,Weekday,11,132.0
+Queens-Midtown Tunnel,Weekday,12,122.1
+Queens-Midtown Tunnel,Weekday,13,118.2
+Queens-Midtown Tunnel,Weekday,14,104.9
+Queens-Midtown Tunnel,Weekday,15,92.6
+Queens-Midtown Tunnel,Weekday,16,81.0
+Queens-Midtown Tunnel,Weekday,17,61.4
+Queens-Midtown Tunnel,Weekday,18,48.8
+Queens-Midtown Tunnel,Weekday,19,43.1
+Queens-Midtown Tunnel,Weekday,20,36.3
+Queens-Midtown Tunnel,Weekday,21,30.3
+Queens-Midtown Tunnel,Weekday,22,22.4
+Queens-Midtown Tunnel,Weekday,23,18.8
+Queens-Midtown Tunnel,Weekend,0,14.8
+Queens-Midtown Tunnel,Weekend,1,13.1
+Queens-Midtown Tunnel,Weekend,2,12.7
+Queens-Midtown Tunnel,Weekend,3,11.2
+Queens-Midtown Tunnel,Weekend,4,18.7
+Queens-Midtown Tunnel,Weekend,5,36.7
+Queens-Midtown Tunnel,Weekend,6,53.2
+Queens-Midtown Tunnel,Weekend,7,60.7
+Queens-Midtown Tunnel,Weekend,8,63.4
+Queens-Midtown Tunnel,Weekend,9,51.0
+Queens-Midtown Tunnel,Weekend,10,46.1
+Queens-Midtown Tunnel,Weekend,11,42.8
+Queens-Midtown Tunnel,Weekend,12,40.9
+Queens-Midtown Tunnel,Weekend,13,37.7
+Queens-Midtown Tunnel,Weekend,14,35.9
+Queens-Midtown Tunnel,Weekend,15,33.6
+Queens-Midtown Tunnel,Weekend,16,32.9
+Queens-Midtown Tunnel,Weekend,17,27.5
+Queens-Midtown Tunnel,Weekend,18,25.2
+Queens-Midtown Tunnel,Weekend,19,24.1
+Queens-Midtown Tunnel,Weekend,20,23.6
+Queens-Midtown Tunnel,Weekend,21,19.7
+Queens-Midtown Tunnel,Weekend,22,15.6
+Queens-Midtown Tunnel,Weekend,23,14.2
+Queensboro Bridge,Weekday,0,26.3
+Queensboro Bridge,Weekday,1,34.5
+Queensboro Bridge,Weekday,2,48.2
+Queensboro Bridge,Weekday,3,65.9
+Queensboro Bridge,Weekday,4,104.6
+Queensboro Bridge,Weekday,5,151.5
+Queensboro Bridge,Weekday,6,212.0
+Queensboro Bridge,Weekday,7,246.1
+Queensboro Bridge,Weekday,8,298.6
+Queensboro Bridge,Weekday,9,257.4
+Queensboro Bridge,Weekday,10,187.0
+Queensboro Bridge,Weekday,11,147.1
+Queensboro Bridge,Weekday,12,129.8
+Queensboro Bridge,Weekday,13,112.8
+Queensboro Bridge,Weekday,14,86.6
+Queensboro Bridge,Weekday,15,73.9
+Queensboro Bridge,Weekday,16,61.1
+Queensboro Bridge,Weekday,17,49.2
+Queensboro Bridge,Weekday,18,35.6
+Queensboro Bridge,Weekday,19,32.0
+Queensboro Bridge,Weekday,20,39.2
+Queensboro Bridge,Weekday,21,44.5
+Queensboro Bridge,Weekday,22,29.2
+Queensboro Bridge,Weekday,23,23.5
+Queensboro Bridge,Weekend,0,15.6
+Queensboro Bridge,Weekend,1,15.8
+Queensboro Bridge,Weekend,2,20.3
+Queensboro Bridge,Weekend,3,21.8
+Queensboro Bridge,Weekend,4,29.9
+Queensboro Bridge,Weekend,5,38.2
+Queensboro Bridge,Weekend,6,57.7
+Queensboro Bridge,Weekend,7,76.2
+Queensboro Bridge,Weekend,8,104.9
+Queensboro Bridge,Weekend,9,74.0
+Queensboro Bridge,Weekend,10,50.2
+Queensboro Bridge,Weekend,11,45.4
+Queensboro Bridge,Weekend,12,39.9
+Queensboro Bridge,Weekend,13,35.5
+Queensboro Bridge,Weekend,14,30.4
+Queensboro Bridge,Weekend,15,24.4
+Queensboro Bridge,Weekend,16,20.7
+Queensboro Bridge,Weekend,17,19.9
+Queensboro Bridge,Weekend,18,18.3
+Queensboro Bridge,Weekend,19,15.2
+Queensboro Bridge,Weekend,20,16.5
+Queensboro Bridge,Weekend,21,23.4
+Queensboro Bridge,Weekend,22,15.8
+Queensboro Bridge,Weekend,23,15.2
+Williamsburg Bridge,Weekday,0,16.8
+Williamsburg Bridge,Weekday,1,21.5
+Williamsburg Bridge,Weekday,2,28.6
+Williamsburg Bridge,Weekday,3,34.7
+Williamsburg Bridge,Weekday,4,63.0
+Williamsburg Bridge,Weekday,5,111.9
+Williamsburg Bridge,Weekday,6,169.6
+Williamsburg Bridge,Weekday,7,204.1
+Williamsburg Bridge,Weekday,8,225.3
+Williamsburg Bridge,Weekday,9,217.7
+Williamsburg Bridge,Weekday,10,180.0
+Williamsburg Bridge,Weekday,11,157.6
+Williamsburg Bridge,Weekday,12,139.7
+Williamsburg Bridge,Weekday,13,121.6
+Williamsburg Bridge,Weekday,14,96.6
+Williamsburg Bridge,Weekday,15,78.4
+Williamsburg Bridge,Weekday,16,61.6
+Williamsburg Bridge,Weekday,17,45.4
+Williamsburg Bridge,Weekday,18,34.8
+Williamsburg Bridge,Weekday,19,29.1
+Williamsburg Bridge,Weekday,20,26.0
+Williamsburg Bridge,Weekday,21,23.3
+Williamsburg Bridge,Weekday,22,18.5
+Williamsburg Bridge,Weekday,23,12.9
+Williamsburg Bridge,Weekend,0,11.0
+Williamsburg Bridge,Weekend,1,12.0
+Williamsburg Bridge,Weekend,2,11.1
+Williamsburg Bridge,Weekend,3,15.2
+Williamsburg Bridge,Weekend,4,20.9
+Williamsburg Bridge,Weekend,5,34.5
+Williamsburg Bridge,Weekend,6,57.0
+Williamsburg Bridge,Weekend,7,72.5
+Williamsburg Bridge,Weekend,8,88.8
+Williamsburg Bridge,Weekend,9,67.5
+Williamsburg Bridge,Weekend,10,55.2
+Williamsburg Bridge,Weekend,11,47.1
+Williamsburg Bridge,Weekend,12,38.6
+Williamsburg Bridge,Weekend,13,33.8
+Williamsburg Bridge,Weekend,14,25.9
+Williamsburg Bridge,Weekend,15,21.3
+Williamsburg Bridge,Weekend,16,18.4
+Williamsburg Bridge,Weekend,17,14.8
+Williamsburg Bridge,Weekend,18,13.6
+Williamsburg Bridge,Weekend,19,11.7
+Williamsburg Bridge,Weekend,20,12.1
+Williamsburg Bridge,Weekend,21,11.6
+Williamsburg Bridge,Weekend,22,10.8
+Williamsburg Bridge,Weekend,23,8.5
