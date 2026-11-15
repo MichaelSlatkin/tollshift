@@ -266,10 +266,10 @@ def plan_table(plans: list[Plan], limit: int = 6) -> pd.DataFrame:
     for p in plans[:limit]:
         rows.append({
             "Option": p.label,
-            "What changes": "; ".join(p.changes) if p.changes else "Nothing",
+            "Net saving per day": p.net_saving,
             "Toll per day": p.toll,
             "Extra labor per day": p.labor_extra,
-            "Net saving per day": p.net_saving,
+            "What changes": "; ".join(p.changes) if p.changes else "Nothing",
         })
     return pd.DataFrame(rows)
 

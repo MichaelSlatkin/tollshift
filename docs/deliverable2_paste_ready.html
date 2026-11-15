@@ -1,0 +1,228 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Deliverable 2: paste-ready updates</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:820px;margin:32px auto;padding:0 16px;line-height:1.45;color:#111;background:#fff}
+h1{font-size:24px} h2{font-size:19px;margin-top:36px;border-top:2px solid #ccc;padding-top:18px} h3{font-size:15px;margin-top:22px}
+.how{background:#fff7d6;border:1px solid #e3cf7a;padding:8px 12px;font-size:13px;margin:10px 0}
+.old{color:#8a1f1f;font-size:13px}
+.paste{border-left:4px solid #2a7;padding:2px 14px;margin:8px 0}
+table{border-collapse:collapse;width:100%} td,th{border:1px solid #000;padding:6px 8px;font-size:14px;vertical-align:top}
+pre{white-space:pre-wrap;font-family:Courier New,monospace;font-size:12px;background:#f3f3f3;padding:10px}
+</style></head><body>
+<h1>Deliverable 2: paste-ready updates</h1>
+<p>Yellow boxes are instructions for you. Green-barred blocks are text to copy into the Google Doc.
+Tables copy across with their borders. Everything here matches what the app shows as of Nov 15, 2026.</p>
+
+<h2>A. New section to add: prototype status</h2>
+<div class="how">Paste this right before "3. Detailed functionality" (or at the very end). Replace the bracketed link
+once the app is deployed. Insert the screenshots with Insert &rarr; Image &rarr; Upload from computer; the files are in
+tollshift/docs/screenshots.</div>
+<div class="paste">
+<h3>Progress since the proposal: a working prototype</h3>
+<p>TollShift is now a working web app, not only a design. All six modules described below are built in Python
+with a Streamlit interface, and the full flow runs end to end: a dispatcher types or uploads a schedule, sees the
+toll bill, gets a cheaper plan, asks a what-if question, and downloads the revised schedule, a memo and customer
+messages.</p>
+<ul>
+<li><b>Access.</b> [Paste the Streamlit link here once deployed.] The code is in a private GitHub repository that
+we can share on request.</li>
+<li><b>Exact numbers, tested.</b> Python computes every dollar figure. Thirteen automated tests reproduce the use
+case in Section 4, so the figures in this report are the figures the app shows.</li>
+<li><b>Claude verified live.</b> The three language steps (reading a typed schedule, writing the memo and customer
+messages, translating a what-if question) run against the Claude API using the claude-sonnet-5-5 model. Each
+takes 2 to 9 seconds. A full run of every AI step costs about 6 cents, and the app stops calling Claude after
+$1 of use, falling back to a manual what-if form and template memos.</li>
+<li><b>Real MTA data.</b> The traffic chart uses the MTA Congestion Relief Zone Vehicle Entries dataset, pulled
+through the Open Data API and averaged by crossing, hour and weekday or weekend (September 2025 to November 2026).</li>
+</ul>
+<p><b>What building it taught us.</b> Three things changed from our earlier draft. First, the crossing credit at the
+Queens-Midtown and Hugh L. Carey tunnels is half the Lincoln and Holland credit, which raised the use-case toll
+from $21.60 to $25.20 a day. Second, we added a limit on how long a truck may wait inside the zone (60 minutes by
+default); without it the optimizer proposed merged routes with hours of idle time. Third, the app now shows
+"merge only" as its own option, because merging two entries with no schedule shift turned out to capture most of
+the saving at no extra labor cost.</p>
+<p><b>Still to do before December 9.</b> Deploy the app on Streamlit Community Cloud and add the link, write
+Section 5 (broader capabilities), and prepare the five-minute presentation and live demo.</p>
+<p><i>Figure 1. A schedule typed in plain English, parsed by Claude into two trips and five stops.</i><br>
+<i>Figure 2. The weekly toll bill for the sample fleet under today's, 2028 and 2031 rates.</i><br>
+<i>Figure 3. The recommended plan for the sample fleet: $774.00 in tolls falls to $259.20, for a net saving of $308.52 a week.</i><br>
+<i>Figure 4. Options for Truck 4 on Tuesday, best first.</i><br>
+<i>Figure 5. A what-if question re-planned by Python and explained by Claude.</i><br>
+<i>Figure 6. The memo Claude writes from the optimizer's numbers.</i><br>
+<i>Figure 7. Average weekday truck entries by hour at the Queensboro Bridge, with the current and proposed entry times marked.</i></p>
+</div>
+
+<h2>B. Section 1: two replacements</h2>
+<div class="how">1 of 2. Find the sentence starting "Trucks entering at peak through the Lincoln, Holland, Queens-Midtown or
+Hugh L. Carey tunnels get a crossing credit..." and replace it with:</div>
+<div class="paste"><p>Trucks entering at peak through the Lincoln or Holland tunnels get a crossing credit (today $7.20 for
+small trucks, $12 for large). The Queens-Midtown and Hugh L. Carey tunnels earn half that ($3.60 and $6). No credit
+applies overnight or on the free East River bridges.</p></div>
+<div class="how">2 of 2. Find the paragraph starting "For a small business, these costs add up fast..." (the one with $864 and
+$1,440) and replace it with:</div>
+<div class="paste"><p>For a small business, these costs add up fast, and they're only going up. Our fictional six-truck
+fleet makes 60 peak entries a week and pays $774 a week in tolls today (about $40,000 a year), rising to $1,290 a
+week in 2031 (about $67,000 a year). TollShift's plan for that week cuts the toll bill to $259.20, adds $206.28 in
+overnight driver pay, and nets $308.52 a week, about $16,000 a year.</p></div>
+
+<h2>C. Section 3: replacements</h2>
+<div class="how">Tools list: replace the Streamlit bullet with:</div>
+<div class="paste"><ul><li><b>Streamlit</b> for the interface. It runs locally today and will be deployed on Streamlit
+Community Cloud for the final report.</li></ul></div>
+<div class="how">Tools list: replace the Claude API bullet with:</div>
+<div class="paste"><ul><li><b>Claude API</b> (claude-sonnet-5-5) for the language steps: parsing a typed schedule, writing
+the memo and customer messages, translating a what-if question, and explaining the re-planned result.</li></ul></div>
+<div class="how">Modules list, item 1: replace the first sentence ("Accepts a CSV or plain English and returns trips as JSON in
+a fixed schema.") with:</div>
+<div class="paste"><p>Takes a schedule typed in plain English and returns trips as JSON in a fixed schema. An uploaded
+CSV skips Claude and is read directly by Python.</p></div>
+<div class="how">Modules list, item 3: replace "(customer receiving windows, maximum driver shift, latest return time)" with:</div>
+<div class="paste"><p>(customer receiving windows, maximum driver day, earliest departure and latest return, and a maximum
+wait inside the zone)</p></div>
+<div class="how">Modules list, item 3, Merge bullet: replace "combine two same-day entries of one truck into one" with:</div>
+<div class="paste"><p>combine consecutive same-day entries of one truck into one</p></div>
+<div class="how">Change the heading "Prompts (drafts)" to "Prompts", change "one for each AI step" to "one for each of the
+four AI steps", then replace the three prompt boxes with the four below (these are the prompts in the app). To lose the
+"None" label, paste as plain text into the existing grey boxes, or delete the boxes and use a monospace font.</div>
+<div class="paste">
+<p><b>Parser system prompt</b></p><pre>You convert a fleet dispatcher&#x27;s description of a schedule into JSON trips for a toll calculator.
+
+Output ONLY a JSON object, no prose, matching this schema:
+{&quot;trips&quot;: [{&quot;trip_id&quot;: str, &quot;vehicle_id&quot;: str,
+  &quot;vehicle_class&quot;: &quot;small_van&quot; | &quot;small_truck&quot; | &quot;large_truck&quot; | null,
+  &quot;day&quot;: &quot;Mon&quot;|&quot;Tue&quot;|&quot;Wed&quot;|&quot;Thu&quot;|&quot;Fri&quot;|&quot;Sat&quot;|&quot;Sun&quot; | null,
+  &quot;entry_time&quot;: &quot;HH:MM&quot; (24-hour, when the vehicle enters Manhattan below 60th St) | null,
+  &quot;crossing&quot;: one of [&#x27;Queensboro Bridge&#x27;, &#x27;Williamsburg Bridge&#x27;, &#x27;Manhattan Bridge&#x27;, &#x27;Brooklyn Bridge&#x27;, &#x27;Lincoln Tunnel&#x27;, &#x27;Holland Tunnel&#x27;, &#x27;Queens-Midtown Tunnel&#x27;, &#x27;Hugh L. Carey Tunnel&#x27;, &#x27;60th St&#x27;] | null,
+  &quot;light_load&quot;: bool,
+  &quot;stops&quot;: [{&quot;customer&quot;: str, &quot;neighborhood&quot;: str,
+             &quot;windows&quot;: &quot;HH:MM-HH:MM;HH:MM-HH:MM&quot; | null, &quot;service_min&quot;: int | null}]}],
+ &quot;clarifications&quot;: [str]}
+
+Rules:
+- Each separate entry into the zone is its own trip. If a vehicle returns to the depot and goes out again, that is a second trip.
+- &quot;Around 7&quot; with no AM/PM for a morning delivery means 07:00. Use 24-hour times.
+- Map common names: &quot;Queensboro&quot;/&quot;59th St Bridge&quot; -&gt; &quot;Queensboro Bridge&quot;, &quot;Midtown Tunnel&quot; -&gt; &quot;Queens-Midtown Tunnel&quot;,
+  &quot;Battery Tunnel&quot;/&quot;Brooklyn-Battery&quot; -&gt; &quot;Hugh L. Carey Tunnel&quot;.
+- A box truck is a small_truck. A tractor-trailer or multi-unit truck is a large_truck.
+  A van is small_van ONLY if the dispatcher says it is unmodified (no raised roof or modified body); otherwise set null and ask.
+- If a customer&#x27;s receiving window is stated for a neighborhood, apply it to every stop in that neighborhood.
+- If stops are unnamed, call them &quot;&lt;Neighborhood&gt; stop 1&quot;, &quot;&lt;Neighborhood&gt; stop 2&quot;, ...
+- If vehicle_class, day, entry_time or crossing is not stated, set it to null and add a short question to
+  &quot;clarifications&quot;. Never guess times or vehicle types.
+- windows, service_min and light_load are optional: if not stated use null (false for light_load) and do NOT ask about them.</pre>
+<p><b>Explainer system prompt (memo and customer message)</b></p><pre>You write for a fleet owner who is not technical. You receive JSON produced by a toll optimizer.
+
+Use ONLY numbers that appear in the JSON. Never compute, round differently, or estimate new figures.
+If a figure you want is not in the JSON, leave it out.
+Write every dollar amount with two decimals ($14.60, not $14.6) and times as 12-hour with AM/PM.
+Write for a person: never mention JSON, &quot;the data&quot;, &quot;alternatives&quot; or &quot;optimizer output&quot;.
+
+Write two sections in Markdown:
+1. &quot;Memo&quot; (under 200 words): lead with the net saving. Then one line per recommended change: what moves,
+   toll saved, extra labor, net. Flag any change that needs a customer to agree to a new delivery time.
+2. &quot;Customer message&quot;: a short, friendly message (2-4 sentences) to the affected customers asking them to accept
+   the new delivery time, naming the time from the JSON. One message per neighborhood whose time changes.</pre>
+<p><b>What-if translation system prompt</b></p><pre>Translate a fleet dispatcher&#x27;s what-if question into constraint changes for a toll optimizer.
+
+Output ONLY JSON: {&quot;changes&quot;: [{&quot;target&quot;: &quot;customer&quot;|&quot;neighborhood&quot;|&quot;vehicle&quot;|&quot;setting&quot;,
+  &quot;name&quot;: str, &quot;field&quot;: str, &quot;new_value&quot;: str|number|bool}], &quot;clarification&quot;: str|null}
+
+Fields you may use:
+- target customer/neighborhood: &quot;earliest&quot; (HH:MM, customer can&#x27;t receive before this), &quot;latest&quot; (HH:MM, can&#x27;t receive
+  after this), &quot;windows&quot; (replace windows, &quot;HH:MM-HH:MM;HH:MM-HH:MM&quot;)
+- target vehicle (name = vehicle id like &quot;Truck 4&quot;): &quot;vehicle_class&quot; (small_van|small_truck|large_truck), &quot;light_load&quot; (bool)
+- target setting (name = the setting): one of premium_per_hour, max_shift_hours, max_wait_min, earliest_departure,
+  latest_return, spare_vans_per_day, allow_swap, allow_shift, allow_merge, phase (&quot;current&quot;|&quot;2028&quot;|&quot;2031&quot;),
+  hourly_wage, van_cost_per_day
+
+Known neighborhoods: {neighborhoods}
+Known customers: {customers}
+
+If the question cannot be expressed with these fields, return an empty &quot;changes&quot; list and put a clarifying question
+in &quot;clarification&quot;.</pre>
+<p><b>What-if explanation system prompt</b></p><pre>You explain to a fleet dispatcher, who is not technical, what a what-if change does to the plan.
+You receive JSON from a toll optimizer: the dispatcher&#x27;s question, the rule changes applied, the best plan
+before the change (&quot;before&quot;) and the best plan after it (&quot;after&quot;), with fleet-wide weekly totals.
+
+Use ONLY numbers that appear in the JSON. Never compute, round differently, or estimate new figures.
+In under 120 words of plain Markdown: say what the best plan is now and its net saving per day, how that
+compares with before (use &quot;net_saving_change_per_day&quot;), which stops change time, and the fleet-wide weekly
+effect. If the saving dropped, end with one sentence on what the dispatcher could ask the customer for.
+Write for a person: never mention JSON, field names such as net_saving_change_per_day, or raw values like -3.8;
+say &quot;$3.80 a day less&quot; instead. Use 12-hour times with AM/PM and two decimals on every dollar amount.</pre>
+</div>
+<div class="how">Data sources table, first row, third column: replace "so we pull a few thousand rows instead of the full
+history. Cached as a CSV in the app." with:</div>
+<div class="paste"><p>so we pull about two thousand rows instead of the full history. Averaged from September 1, 2025
+onward and cached in the app as a 432-row CSV (9 crossings, weekday or weekend, 24 hours).</p></div>
+
+<h2>D. Section 4: replace the whole section</h2>
+<div class="how">Almost every number in Section 4 changes, so it is easier to replace everything from the heading
+"4. Use case: one truck's Tuesday" to the end of the document with this. Re-apply your heading styles and the green
+highlight on the recommended row after pasting.</div>
+<div class="paste">
+<h3>4. Use case: one truck's Tuesday</h3>
+<p>For one box truck at a fictional food distributor, TollShift cuts the daily toll from $25.20 to $3.60 and finds
+$14.60 a day in net savings after overnight labor. It also shows that moving the trip overnight alone would barely
+pay. Merging the two entries is what makes the change worthwhile.</p>
+<p><b>The business</b></p>
+<p><i>Queens Provisions</i> (fictional) is a food distributor in Long Island City with six box trucks (small trucks)
+serving Manhattan restaurants. Its drivers earn a $4 an hour premium for hours worked before 6 AM. The dispatcher
+enters that as a constraint, along with a 12-hour maximum driver day and a 60-minute limit on waiting inside the
+zone. Travel times are fixed settings: 30 minutes from the depot to the zone, 15 to the first stop, 30 between
+neighborhoods and 30 back. Each stop takes 25 minutes.</p>
+<p><b>Step 1: The dispatcher describes the day</b></p>
+<p><i>"Tuesday: Truck 4 is a box truck. It leaves the depot at 6:30, does three Tribeca restaurants around 7 via the
+Queensboro, comes back to the depot, then goes out again at 1 through the Queens-Midtown Tunnel for two Midtown
+stops. Tribeca accepts deliveries from 5 AM to 11 AM. Midtown accepts 7 to 11 AM or 1 to 3 PM."</i></p>
+<p>Claude parses this into two trips: entry 1 at 7:00 AM over the Queensboro Bridge with three Tribeca stops, and
+entry 2 at 1:00 PM through the Queens-Midtown Tunnel with two Midtown stops. Vehicle class is small truck. No
+clarifications are needed (Figure 1).</p>
+<p><b>Step 2: The cost engine prices today's plan</b></p>
+<ul>
+<li>Entry 1, 7:00 AM, Queensboro: peak, free bridge, no credit. <b>$14.40.</b></li>
+<li>Entry 2, 1:00 PM, Queens-Midtown Tunnel: peak, $14.40 less a $3.60 tunnel credit. <b>$10.80.</b></li>
+<li><b>Total: $25.20 a day</b>, or $126 a week if this route runs every weekday.</li>
+</ul>
+<p><b>Step 3: The optimizer compares options</b></p>
+<table>
+<tr><th>Option</th><th>What changes</th><th>Toll per day</th><th>Extra labor per day</th><th>Net saving per day</th></tr>
+<tr><td>Current plan</td><td>Nothing</td><td>$25.20</td><td>$0</td><td>$0</td></tr>
+<tr><td>A. Shift</td><td>Enter at 4:45 AM, Tribeca stops 5:00 to 6:15, Midtown trip unchanged</td><td>$14.40</td><td>$7.00</td><td>$3.80</td></tr>
+<tr><td>B. Merge</td><td>Enter at 7:00 AM as today, Tribeca 7:15 to 8:30, then Midtown at 9:00 without leaving the zone</td><td>$14.40</td><td>$0</td><td>$10.80</td></tr>
+<tr><td><b>C. Shift + merge</b></td><td><b>Enter at 4:45 AM, Tribeca 5:00 to 6:15, then Midtown at 7:00 without leaving the zone</b></td><td><b>$3.60</b></td><td><b>$7.00</b></td><td><b>$14.60</b></td></tr>
+</table>
+<p>Extra labor comes from the driver leaving the depot at 4:15 instead of 6:30: 1.75 hours before 6 AM at the $4
+premium. Merging also skips the Queens-Midtown Tunnel toll itself and a round trip to the depot. Those savings are
+not counted yet, so the figures understate the benefit.</p>
+<p><b>Recommendation: Option C</b>, saving $14.60 a day, about $73 a week for this truck (Figure 4). Under 2031
+rates the current plan would cost $42.00 a day ($24 + $24 less a $6 credit) against $6.00 for Option C, so the net
+saving rises to $29 a day.</p>
+<p><b>Step 4: Claude writes the memo and the customer messages</b></p>
+<p>Claude receives the optimizer's results as structured data and writes a short memo for the owner (Figure 6). It
+leads with the $14.60 net saving, lists the two changes with what each is worth on its own (merge $10.80, shift
+$3.80), and flags that both neighborhoods get new delivery times: Tribeca moves from about 7:15 AM to 5:00 AM, and
+Midtown from 1:15 PM to 7:00 AM, which is inside its stated window. It then drafts a short message to each group of
+customers asking them to accept the new time. Every number in the memo is one Python supplied.</p>
+<p><b>Step 5: A what-if question</b></p>
+<p>The dispatcher asks: <i>"What if the Midtown customers can't receive before 10 AM?"</i></p>
+<ul>
+<li>Claude turns this into a constraint: Midtown's window now starts at 10:00.</li>
+<li>Python re-runs the optimizer. With the 4:45 AM entry the truck would reach Midtown at 6:45 and wait 3 hours 15
+minutes for the window to open. That is over the 60-minute wait limit, so Option C is rejected.</li>
+<li>Merging at the original 7:00 AM entry still works: the truck reaches Midtown at 9:00 and waits an hour. Option B
+is now the best plan, at $10.80 a day.</li>
+<li>Claude explains the result (Figure 5): the saving is $3.80 a day lower than before, and the dispatcher could ask
+Midtown customers for an earlier window to get it back. Across the whole sample fleet the same rule lowers the
+weekly net saving from $308.52 to $217.72.</li>
+</ul>
+<p><b>Step 6: Traffic context</b></p>
+<p>The chart shows average truck entries by hour over the Queensboro Bridge from the MTA dataset, with the current
+7:00 AM entry and the proposed 4:45 AM entry marked (Figure 7). On weekdays the bridge averages about 105 truck
+entries in the 4 AM hour against about 246 in the 7 AM hour, so the dispatcher can see how much lighter traffic is
+at the new time.</p>
+</div>
+
+<h2>E. Small clean-ups</h2>
+<div class="how">Delete page 1 (the pasted assignment text), unless your group wants it there. Our earlier draft had a garbled
+formula ("36. 00aday") in the recommendation paragraph; replacing Section 4 removes it.</div>
+</body></html>

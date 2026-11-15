@@ -50,6 +50,8 @@ EXPLAINER_PROMPT = """You write for a fleet owner who is not technical. You rece
 
 Use ONLY numbers that appear in the JSON. Never compute, round differently, or estimate new figures.
 If a figure you want is not in the JSON, leave it out.
+Write every dollar amount with two decimals ($14.60, not $14.6) and times as 12-hour with AM/PM.
+Write for a person: never mention JSON, "the data", "alternatives" or "optimizer output".
 
 Write two sections in Markdown:
 1. "Memo" (under 200 words): lead with the net saving. Then one line per recommended change: what moves,
@@ -88,7 +90,7 @@ In under 120 words of plain Markdown: say what the best plan is now and its net 
 compares with before (use "net_saving_change_per_day"), which stops change time, and the fleet-wide weekly
 effect. If the saving dropped, end with one sentence on what the dispatcher could ask the customer for.
 Write for a person: never mention JSON, field names such as net_saving_change_per_day, or raw values like -3.8;
-say "$3.80 a day less" instead. Use 12-hour times with AM/PM.
+say "$3.80 a day less" instead. Use 12-hour times with AM/PM and two decimals on every dollar amount.
 """
 
 

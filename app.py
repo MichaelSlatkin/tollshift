@@ -202,7 +202,9 @@ with tabs[1]:
     cur = priced[phase]
     st.subheader(f"Every entry, {rates.PHASE_LABELS[phase]}")
     st.dataframe(cur[["vehicle_id", "day", "trip_id", "entry_time", "crossing", "period", "toll", "credit", "billed"]]
-                 .rename(columns={"billed": "charged"}), width="stretch", hide_index=True)
+                 .rename(columns={"billed": "charged"})
+                 .style.format({c: "${:.2f}" for c in ["toll", "credit", "charged"]}),
+                 width="stretch", hide_index=True)
     st.subheader("By vehicle and day")
     pivot = cur.pivot_table(index="vehicle_id", columns="day", values="billed", aggfunc="sum", fill_value=0)
     pivot = pivot[[d for d in rates.DAYS if d in pivot.columns]]
@@ -221,7 +223,7 @@ with tabs[2]:
     st.caption(f"Optimized for {rates.PHASE_LABELS[phase]}. Only changes with a positive net saving are recommended; "
                "the dispatcher has the final say.")
     st.dataframe(summary.style.format({c: "${:.2f}" for c in ["Current toll", "New toll", "Extra labor", "Net saving"]}),
-                 width="stretch", hide_index=True, height=300)
+                 width="stretch", hide_index=True, height=min(300, 38 * (len(summary) + 1)))
 
     st.subheader("Compare options for one truck-day")
     keys = sorted(result.options, key=lambda k: (-result.best[k].net_saving, k))
@@ -280,11 +282,14 @@ with tabs[3]:
             changed = summary.merge(sum2, on=["Vehicle", "Day"], suffixes=("", " (what-if)"))
             changed = changed[changed["Changes"] != changed["Changes (what-if)"]]
             st.write(f"{len(changed)} truck-days get a different plan:")
-            st.dataframe(changed[["Vehicle", "Day", "Net saving", "Net saving (what-if)", "Changes", "Changes (what-if)"]],
+            st.dataframe(changed[["Vehicle", "Day", "Net saving", "Net saving (what-if)", "Changes", "Changes (what-if)"]]
+                         .style.format({c: "${:.2f}" for c in ["Net saving", "Net saving (what-if)"]}),
                          width="stretch", hide_index=True)
             if pick in res2.options:
                 st.markdown(f"**{pick[0]}, {pick[1]} under the new rule**")
-                st.dataframe(plan_table(res2.options[pick]), width="stretch", hide_index=True)
+                st.dataframe(plan_table(res2.options[pick]).style.format(
+                    {c: "${:.2f}" for c in ["Toll per day", "Extra labor per day", "Net saving per day"]}),
+                    width="stretch", hide_index=True)
                 wi = {"question": q, "rule_changes_applied": log, "vehicle_id": pick[0], "day": pick[1],
                       "before": plan_to_json(result.options[pick], result.best[pick], result.current[pick])["recommended"],
                       "after": plan_to_json(res2.options[pick], res2.best[pick], res2.current[pick])["recommended"],
