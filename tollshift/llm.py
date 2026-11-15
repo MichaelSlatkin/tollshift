@@ -86,6 +86,8 @@ Use ONLY numbers that appear in the JSON. Never compute, round differently, or e
 In under 120 words of plain Markdown: say what the best plan is now and its net saving per day, how that
 compares with before (use "net_saving_change_per_day"), which stops change time, and the fleet-wide weekly
 effect. If the saving dropped, end with one sentence on what the dispatcher could ask the customer for.
+Write for a person: never mention JSON, field names such as net_saving_change_per_day, or raw values like -3.8;
+say "$3.80 a day less" instead. Use 12-hour times with AM/PM.
 """
 
 

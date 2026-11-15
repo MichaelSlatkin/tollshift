@@ -25,8 +25,10 @@ workflows, data), (4) one specific use case, (5) broader capabilities, integrati
   requirements.txt (Python 3.9 can't install a Streamlit new enough for `altair_chart(width=...)`).
 - Verified live: MTA Open Data fetch (field names confirmed; `data/truck_entries_by_hour.csv` committed) and every
   app tab in a browser without an API key (sample fleet, costs, plan, manual what-if, template memo, traffic, rates).
-- NOT yet verified: real Claude API calls (plain-English parsing, Claude memo, Claude what-if); needs
-  ANTHROPIC_API_KEY. Not yet deployed on share.streamlit.io.
+- Verified live Nov 15 with a real key and `claude-sonnet-5-5`: plain-English parsing of the Truck 4 example
+  (no clarifications, $25.20 -> $3.60, net $14.60), the Claude memo and customer messages, the typed what-if
+  ("Midtown can't receive before 10" -> Merge, net $10.80) and its explanation. Each call takes 2-9 seconds.
+- NOT yet done: deploying on share.streamlit.io (needs ANTHROPIC_API_KEY in Secrets, Python 3.12).
 - Fixed Nov 15: table-editor edits stuck after "Load sample fleet" (bad rows piled up until a browser refresh);
   blank cells showed as "nan"; a malformed what-if reply from Claude (e.g. "10am") could crash the page; traffic
   data is now cached instead of re-queried on every click; chart labels overlapped.
