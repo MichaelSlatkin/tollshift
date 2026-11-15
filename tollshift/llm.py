@@ -106,7 +106,9 @@ def _key() -> str | None:
         return None
 
 
-def _call(system: str, user: str, max_tokens: int = 2000) -> str:
+def _call(system: str, user: str, max_tokens: int = 4000) -> str:
+    # max_tokens is a ceiling, not a target: it must cover the model's reasoning as well as the visible
+    # answer, so the caps are generous. Billing is for tokens actually used.
     import anthropic
     client = anthropic.Anthropic(api_key=_key())
     msg = client.messages.create(
@@ -154,7 +156,7 @@ def parse_schedule(text: str) -> tuple[pd.DataFrame, list[str]]:
 
 # ---------------------------------------------------------------- 2. explainer
 def explain(plan_json: dict) -> str:
-    return _call(EXPLAINER_PROMPT, json.dumps(plan_json, indent=1), max_tokens=1200)
+    return _call(EXPLAINER_PROMPT, json.dumps(plan_json, indent=1), max_tokens=4000)
 
 
 def explain_fallback(plan_json: dict) -> str:
@@ -193,11 +195,11 @@ def explain_fallback(plan_json: dict) -> str:
 def translate_whatif(question: str, neighborhoods: list[str], customers: list[str]) -> dict:
     system = WHATIF_PROMPT.replace("{neighborhoods}", ", ".join(sorted(set(neighborhoods)))) \
                           .replace("{customers}", ", ".join(sorted(set(customers))))
-    return _json(_call(system, question, max_tokens=600))
+    return _json(_call(system, question, max_tokens=1500))
 
 
 def explain_whatif(data: dict) -> str:
-    return _call(WHATIF_EXPLAINER_PROMPT, json.dumps(data, indent=1), max_tokens=600)
+    return _call(WHATIF_EXPLAINER_PROMPT, json.dumps(data, indent=1), max_tokens=2500)
 
 
 def explain_whatif_fallback(data: dict) -> str:
