@@ -35,6 +35,10 @@ Output ONLY a JSON object, no prose, matching this schema:
 Rules:
 - Each separate entry into the zone is its own trip. If a vehicle returns to the depot and goes out again, that is a second trip.
 - "Around 7" with no AM/PM for a morning delivery means 07:00. Use 24-hour times.
+- The time stated together with a trip's crossing or its stops is that trip's entry_time: "does three Tribeca
+  restaurants around 7 via the Queensboro" enters at 07:00; "goes out again at 1 through the Queens-Midtown Tunnel"
+  enters at 13:00. A depot departure time is NOT the entry time and needs no question. A bare hour from 1 to 6 for
+  a trip that follows a morning trip the same day is PM.
 - Map common names: "Queensboro"/"59th St Bridge" -> "Queensboro Bridge", "Midtown Tunnel" -> "Queens-Midtown Tunnel",
   "Battery Tunnel"/"Brooklyn-Battery" -> "Hugh L. Carey Tunnel".
 - A box truck is a small_truck. A tractor-trailer or multi-unit truck is a large_truck.
@@ -179,10 +183,15 @@ def parse_schedule(text: str) -> tuple[pd.DataFrame, list[str]]:
     """Plain English -> schedule DataFrame (upload format) + clarification questions."""
     data = _json(_call(PARSER_PROMPT, text))
     rows, questions = [], list(data.get("clarifications") or [])
+    asked = " ".join(questions).lower()
+    # backstop for fields Claude left empty without asking; skip ones Claude already asked about in its own words
+    # (a missing field is still flagged by schedule.validate before anything is priced)
+    already = {"entry_time": ("enter", "entry"), "crossing": ("crossing",), "day": ("what day", "which day"),
+               "vehicle_class": ("vehicle class",)}
     for i, t in enumerate(data.get("trips", []), start=1):
         tid = t.get("trip_id") or f"trip-{i}"
         for f in ["vehicle_class", "day", "entry_time", "crossing"]:
-            if not t.get(f):
+            if not t.get(f) and not any(k in asked for k in already[f]):
                 questions.append(f"Trip {tid}: what is the {f.replace('_', ' ')}?")
         for seq, s in enumerate(t.get("stops") or [], start=1):
             win = s.get("windows") or ""
